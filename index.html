@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo">T</div><div><strong>THAMA PTY LTD</strong><small>PEOPLE & CULTURE</small></div></div><div class="secure">▣ &nbsp; Secure employee registration</div></header>
+  <section class="hero"><div class="hero-inner"><div class="eyebrow">Employee onboarding</div><h1>Employee Registration</h1><p>Please complete all required information and upload the supporting documents. Your information will be securely submitted to THAMA PTY LTD.</p></div></section>
+  <div class="wrap"><div class="layout">
+    <aside class="side"><div class="progress-title">REGISTRATION CHECKLIST</div><div class="step active"><span class="num">01</span> Personal details</div><div class="step"><span class="num">02</span> Contact details</div><div class="step"><span class="num">03</span> Employment</div><div class="step"><span class="num">04</span> Bank details</div><div class="step"><span class="num">05</span> Documents</div><div class="side-note">Fields marked <span class="req">*</span> are compulsory. Accepted files: PDF, PNG, JPG and JPEG. Maximum 8 MB per file.</div></aside>
+    <main class="main">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <form id="employeeForm" onsubmit="handleSubmit(event)">
+        <section class="panel"><div class="section-head"><div class="section-icon">♙</div><div><h2>Basic Information</h2><p>Enter the employee's personal details.</p></div></div><div class="grid">
+          <div class="field"><label>First Name <span class="req">*</span></label><input name="first_name" required autocomplete="given-name"></div>
+          <div class="field"><label>Middle Name</label><input name="middle_name" autocomplete="additional-name"></div>
+          <div class="field"><label>Last Name <span class="req">*</span></label><input name="last_name" required autocomplete="family-name"></div>
+          <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date" name="date_of_birth" required></div>
+          <div class="field"><label>Gender <span class="req">*</span></label><select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        </div></section>
+        <section class="panel"><div class="section-head"><div class="section-icon">⌕</div><div><h2>Contact Information</h2><p>Provide current contact information.</p></div></div><div class="grid">
+          <div class="field"><label>Phone Number <span class="req">*</span></label><input name="phone_number" type="tel" required autocomplete="tel"></div>
+          <div class="field"><label>Email Address <span class="req">*</span></label><input name="email_address" type="email" required autocomplete="email"></div>
+          <div class="field full"><label>Residential Address <span class="req">*</span></label><textarea name="address" required autocomplete="street-address"></textarea></div>
+        </div></section>
+        <section class="panel"><div class="section-head"><div class="section-icon">♡</div><div><h2>Emergency Contact Information</h2><p>Contact details for an emergency.</p></div></div><div class="grid">
+          <div class="field"><label>Full Name <span class="req">*</span></label><input name="emergency_name" required></div>
+          <div class="field"><label>Relationship <span class="req">*</span></label><input name="relationship" required placeholder="e.g. Spouse, Parent"></div>
+          <div class="field"><label>Phone Number <span class="req">*</span></label><input name="emergency_phone" type="tel" required></div>
+          <div class="field"><label>Email Address</label><input name="emergency_email" type="email"></div>
+        </div></section>
+        <section class="panel"><div class="section-head"><div class="section-icon">▤</div><div><h2>Employment Information</h2><p>Employment details and Australian residency information.</p></div></div><div class="grid">
+          <div class="field"><label>Employment Start Date <span class="req">*</span></label><input name="emp_start_date_af_date" type="date" required></div>
+          <div class="field"><label>Employment Basis <span class="req">*</span></label><select name="employment_basis" required><option value="">Select basis</option><option>Full Time</option><option>Part Time</option><option>Casual</option></select></div>
+          <div class="field"><label>Tax File Number (TFN)</label><input name="tfn" autocomplete="off"></div>
+          <div class="field"><label>Residency Status <span class="req">*</span></label><select name="residency_status" required><option value="">Select residency status</option><option>Australian Citizen</option><option>Permanent Resident</option><option>Temporary Resident</option><option>Other</option></select></div>
+        </div></section>
+        <section class="panel"><div class="section-head"><div class="section-icon">▣</div><div><h2>Contractor Information</h2><p>Complete these details where applicable.</p></div></div><div class="grid">
+          <div class="field"><label>Contractor Name</label><input name="contractor_name"></div>
+          <div class="field"><label>ABN</label><input name="abn" inputmode="numeric"></div>
+        </div></section>
+        <section class="panel"><div class="section-head"><div class="section-icon">▤</div><div><h2>Bank Account Details</h2><p>Bank details for payroll processing.</p></div></div><div class="grid">
+          <div class="field full"><label>Account Name</label><input name="account_name"></div>
+          <div class="field"><label>BSB Number</label><input name="bsb" inputmode="numeric"></div>
+          <div class="field"><label>Account Number</label><input name="account_number" inputmode="numeric"></div>
+        </div></section>
+        <section class="panel"><div class="section-head"><div class="section-icon">⇧</div><div><h2>Onboarding Documents</h2><p>Upload clear and readable copies. Photo ID, Visa and Police Check are compulsory.</p></div></div>
+          <div class="field" style="margin-bottom:17px"><label>Photo Identification Type <span class="req">*</span></label><div class="radio-line"><label><input type="radio" name="photo_identification" value="Passport" required> Passport</label><label><input type="radio" name="photo_identification" value="Driving Licence" required> Driving Licence</label></div></div>
+          <div class="upload-grid">
+            <div class="upload-card"><div class="upload-top"><strong>Photo Identification</strong><span class="tag">Required</span></div><p>Upload the selected Passport or Driving Licence.</p><input id="photoIdentification" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required><div class="file-name" id="photoIdentificationName"></div></div>
+            <div class="upload-card"><div class="upload-top"><strong>Visa Document</strong><span class="tag">Required</span></div><p>Upload a copy of the employee's visa document.</p><input id="visa" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required><div class="file-name" id="visaName"></div></div>
+            <div class="upload-card"><div class="upload-top"><strong>Police Check</strong><span class="tag">Required</span></div><p>Upload the current police check document.</p><input id="policeCheck" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required><div class="file-name" id="policeCheckName"></div></div>
+            <div class="upload-card"><div class="upload-top"><strong>Other Documents</strong><span class="tag optional">Optional</span></div><p>Upload any additional supporting documents if applicable.</p><input id="other" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"><div class="file-name" id="otherName"></div></div>
+          </div>
+        </section>
+        <div class="panel"><div class="actions"><button type="button" class="btn btn-secondary" onclick="resetForm()">Reset Form</button><button id="submitBtn" type="submit" class="btn btn-primary">Submit Registration &nbsp; →</button></div><div class="reset-note">Note: All unsaved form data will be permanently cleared when you reset the form.</div></div>
+      </form>
+    </main>
+  </div></div>
+  <div class="footer">© THAMA PTY LTD · Employee Registration · Please ensure all information is accurate before submitting.</div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
